@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strahinja Ristanović — Social Media Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --dark: #0D0D0D;
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --muted: #6B6B6B;
+    --border: rgba(201,168,76,0.2);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+    mix-blend-mode: normal;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 40px; height: 40px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+  }
+  body:hover .cursor { opacity: 1; }
+  .cursor.hovered { width: 6px; height: 6px; background: var(--gold-light); }
+  .cursor-ring.hovered { width: 60px; height: 60px; opacity: 0.4; }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 60px;
+    mix-blend-mode: normal;
+  }
+  nav::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(13,13,13,0.95), transparent);
+    pointer-events: none;
+  }
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+    position: relative;
+  }
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+    position: relative;
+  }
+  .nav-links a {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.3s, color 0.3s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 50%),
+      linear-gradient(135deg, #0D0D0D 0%, #111108 100%);
+  }
+
+  .hero-line {
+    position: absolute;
+    top: 0; right: 160px;
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, var(--gold) 30%, var(--gold) 70%, transparent);
+    opacity: 0.15;
+  }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(56px, 8vw, 110px);
+    line-height: 0.92;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s forwards;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: rgba(245,240,232,0.5);
+    max-width: 400px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 1s 0.7s forwards;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 32px;
+    background: var(--gold);
+    color: var(--dark);
+    text-decoration: none;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    transition: all 0.3s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(201,168,76,0.3);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--cream);
+    text-decoration: none;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+  }
+  .btn-secondary:hover { opacity: 1; }
+  .btn-secondary::after {
+    content: '↓';
+    font-size: 16px;
+  }
+
+  .hero-number {
+    position: absolute;
+    right: 60px;
+    bottom: 80px;
+    font-family: 'Playfair Display', serif;
+    font-size: 200px;
+    font-weight: 900;
+    color: rgba(201,168,76,0.04);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0;
+    animation: fadeIn 2s 1s forwards;
+  }
+
+  /* SCROLL INDICATOR */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 60px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeIn 1s 1.5s forwards;
+  }
+  .scroll-line {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.4;
+    position: relative;
+    overflow: hidden;
+  }
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--gold);
+    animation: scrollLine 2s 2s infinite;
+  }
+  @keyframes scrollLine {
+    0% { left: -100%; }
+    100% { left: 100%; }
+  }
+  .scroll-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 120px 60px;
+    position: relative;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 60px;
+  }
+
+  /* SERVICES / FOCUS */
+  .services {
+    background: #0a0a0a;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .service-card {
+    padding: 56px 48px;
+    background: #0f0f0f;
+    border: 1px solid rgba(201,168,76,0.06);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s, transform 0.6s, background 0.4s;
+  }
+  .service-card.visible { opacity: 1; transform: translateY(0); }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.05), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .service-card:hover::before { opacity: 1; }
+  .service-card:hover { background: #131310; }
+
+  .service-card.primary {
+    grid-column: span 2;
+    background: linear-gradient(135deg, #131310, #0f0f0d);
+    border-color: rgba(201,168,76,0.15);
+  }
+
+  .service-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    opacity: 0.6;
+    margin-bottom: 32px;
+    letter-spacing: 0.2em;
+  }
+
+  .service-icon {
+    font-size: 36px;
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .service-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+  .service-card.primary .service-title { font-size: 40px; }
+
+  .service-desc {
+    font-size: 15px;
+    color: rgba(245,240,232,0.55);
+    line-height: 1.75;
+    max-width: 480px;
+  }
+
+  .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 32px;
+  }
+  .tag {
+    padding: 6px 14px;
+    border: 1px solid rgba(201,168,76,0.2);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .service-badge {
+    position: absolute;
+    top: 48px;
+    right: 48px;
+    padding: 8px 16px;
+    background: var(--gold);
+    color: var(--dark);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  /* ABOUT / STATS */
+  .about {
+    background: var(--dark);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-text p {
+    font-size: 17px;
+    color: rgba(245,240,232,0.65);
+    line-height: 1.85;
+    margin-bottom: 20px;
+  }
+
+  .about-text p strong {
+    color: var(--cream);
+    font-weight: 500;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .stat-box {
+    padding: 40px 32px;
+    background: #0f0f0f;
+    border: 1px solid rgba(201,168,76,0.06);
+    text-align: center;
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .stat-box.visible { opacity: 1; transform: scale(1); }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* EXPERIENCE TIMELINE */
+  .experience {
+    background: #080808;
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.1));
+    opacity: 0.3;
+  }
+
+  .timeline-item {
+    position: relative;
+    padding: 0 0 64px 56px;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateX(0); }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 8px;
+    width: 10px;
+    height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(201,168,76,0.15);
+  }
+
+  .timeline-date {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .timeline-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .timeline-company {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+
+  .timeline-desc {
+    font-size: 15px;
+    color: rgba(245,240,232,0.55);
+    line-height: 1.75;
+    max-width: 560px;
+  }
+
+  /* SKILLS SIDE */
+  .skills-section {
+    background: var(--dark);
+  }
+  .skills-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .skill-group-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .skill-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 15px;
+    color: rgba(245,240,232,0.7);
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 0.4s, transform 0.4s;
+  }
+  .skill-item.visible { opacity: 1; transform: translateX(0); }
+
+  .skill-dots {
+    display: flex;
+    gap: 5px;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.2);
+    transition: background 0.3s;
+  }
+  .dot.filled { background: var(--gold); }
+
+  /* CONTACT */
+  .contact {
+    background: #050505;
+    text-align: center;
+    padding: 160px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact::before {
+    content: 'CONTACT';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 200px;
+    font-weight: 900;
+    color: rgba(201,168,76,0.02);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .contact h2 { margin-bottom: 20px; }
+  .contact p {
+    font-size: 18px;
+    color: rgba(245,240,232,0.5);
+    margin-bottom: 60px;
+    line-height: 1.7;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-bottom: 80px;
+  }
+
+  .contact-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    padding: 32px 40px;
+    border: 1px solid rgba(201,168,76,0.1);
+    transition: border-color 0.3s, background 0.3s, transform 0.3s;
+    min-width: 160px;
+  }
+  .contact-link:hover {
+    border-color: rgba(201,168,76,0.4);
+    background: rgba(201,168,76,0.04);
+    transform: translateY(-4px);
+  }
+  .contact-link-icon { font-size: 28px; margin-bottom: 4px; }
+  .contact-link-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .contact-link-value {
+    font-size: 14px;
+    color: var(--cream);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 32px 60px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer span {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* MARQUEE */
+  .marquee-section {
+    padding: 32px 0;
+    background: var(--gold);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-track {
+    display: inline-flex;
+    animation: marquee 20s linear infinite;
+  }
+  .marquee-item {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--dark);
+    padding: 0 40px;
+    opacity: 0.7;
+  }
+  .marquee-item.dot-sep { opacity: 1; font-style: normal; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* HOVER GLOW ON HEADINGS */
+  .glow-text {
+    background: linear-gradient(135deg, var(--cream), rgba(245,240,232,0.7));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* FLOATING ELEMENTS */
+  .float-element {
+    position: absolute;
+    border: 1px solid rgba(201,168,76,0.08);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: float 8s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 24px 24px; }
+    .nav-links { display: none; }
+    section { padding: 80px 24px; }
+    .hero { padding: 0 24px 60px; }
+    h1 { font-size: 48px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .service-card.primary { grid-column: span 1; }
+    .about-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .skills-cols { grid-template-columns: 1fr; gap: 48px; }
+    .contact-links { flex-direction: column; align-items: center; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+    .hero-number { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SR Portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+  <div class="float-element" style="width:300px;height:300px;top:20%;right:10%;animation-delay:0s;"></div>
+  <div class="float-element" style="width:150px;height:150px;top:60%;right:25%;animation-delay:3s;"></div>
+
+  <div class="hero-tag">Available for projects — Belgrade, Serbia</div>
+
+  <h1>
+    Strahinja<br>
+    <em>Ristanović</em>
+  </h1>
+
+  <p class="hero-sub">
+    Social media strategist & content manager turning brands into online presences people actually follow.
+  </p>
+
+  <div class="hero-cta">
+    <a href="#contact" class="btn-primary">Let's work together</a>
+    <a href="#services" class="btn-secondary">See what I do</a>
+  </div>
+
+  <div class="hero-number">SR</div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Social Media Management</span>
+    <span class="marquee-item dot-sep">✦</span>
+    <span class="marquee-item">Content Strategy</span>
+    <span class="marquee-item dot-sep">✦</span>
+    <span class="marquee-item">Instagram & TikTok</span>
+    <span class="marquee-item dot-sep">✦</span>
+    <span class="marquee-item">Reels & Short-Form Video</span>
+    <span class="marquee-item dot-sep">✦</span>
+    <span class="marquee-item">Brand Growth</span>
+    <span class="marquee-item dot-sep">✦</span>
+    <span class="marquee-item">Client Communication</span>
+    <span class="marquee-item dot-sep">✦</span>
+    <span class="marquee-item">Visual Identity</span>
+    <span class="marquee-item dot-sep">✦</span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">Social Media Management</span>
+    <span class="marquee-item dot-sep">✦</span>
+    <span class="marquee-item">Content Strategy</span>
+    <span class="marquee-item dot-sep">✦</span>
+    <span class="marquee-item">Instagram & TikTok</span>
+    <span class="marquee-item dot-sep">✦</span>
+    <span class="marquee-item">Reels & Short-Form Video</span>
+    <span class="marquee-item dot-sep">✦</span>
+    <span class="marquee-item">Brand Growth</span>
+    <span class="marquee-item dot-sep">✦</span>
+    <span class="marquee-item">Client Communication</span>
+    <span class="marquee-item dot-sep">✦</span>
+    <span class="marquee-item">Visual Identity</span>
+    <span class="marquee-item dot-sep">✦</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-label">What I do</div>
+  <h2 class="glow-text">Core Services</h2>
+
+  <div class="services-grid">
+    <!-- PRIMARY -->
+    <div class="service-card primary">
+      <div class="service-badge">Main Focus</div>
+      <div class="service-number">01</div>
+      <span class="service-icon">📱</span>
+      <div class="service-title">Social Media & Profile Management</div>
+      <p class="service-desc">
+        Full-service management of your Instagram, TikTok, and other platforms. I handle everything — strategy, posting schedule, engagement, DMs, growth tactics, and analytics. You show up, I make it look like you never left.
+      </p>
+      <div class="service-tags">
+        <span class="tag">Instagram</span>
+        <span class="tag">TikTok</span>
+        <span class="tag">Content Calendar</span>
+        <span class="tag">Community Management</span>
+        <span class="tag">Growth Strategy</span>
+        <span class="tag">Analytics</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-number">02</div>
+      <span class="service-icon">🎬</span>
+      <div class="service-title">Reels & Short-Form Video</div>
+      <p class="service-desc">
+        Concept, filming, and editing of Instagram Reels and TikToks designed to stop the scroll. Worked with Go2 Travelling Agency on full video production pipeline.
+      </p>
+      <div class="service-tags">
+        <span class="tag">Video Editing</span>
+        <span class="tag">Reels</span>
+        <span class="tag">TikTok</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-number">03</div>
+      <span class="service-icon">🎨</span>
+      <div class="service-title">Visual Content & Design</div>
+      <p class="service-desc">
+        Instagram posts, story templates, and branded visuals. Created on commission for clients, with a sharp eye for what performs in feed.
+      </p>
+      <div class="service-tags">
+        <span class="tag">Photoshop</span>
+        <span class="tag">Illustrator</span>
+        <span class="tag">Feed Aesthetics</span>
+      </div>
+    </div>
+
+    <div class="service-card" style="background:#0c0c0c;">
+      <div class="service-number">04</div>
+      <span class="service-icon">💻</span>
+      <div class="service-title">Web & Tech Support</div>
+      <p class="service-desc">
+        HTML, CSS, JavaScript, WordPress, Webflow. Secondary service — available when your brand needs a landing page to match its online presence.
+      </p>
+      <div class="service-tags">
+        <span class="tag">WordPress</span>
+        <span class="tag">Webflow</span>
+        <span class="tag">JavaScript</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label">Who I am</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <h2>Young, sharp,<br><em style="font-style:italic;color:var(--gold);">results-driven.</em></h2>
+      <p>I'm a 20-year-old from Belgrade with a background in IT and a serious obsession with what makes content work. I don't just post — I think about <strong>why</strong> things go viral, what makes someone stop scrolling, and how to build a brand that feels real.</p>
+      <p>Started my own clothing brand at 18, managed social accounts professionally at agencies, and produced full video content for a travel brand. Every project taught me something different about audiences and attention.</p>
+      <p>Fluent in both the creative and the strategic side — which is rare and worth it.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-number">3+</div>
+        <div class="stat-label">Years in social media</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">2+</div>
+        <div class="stat-label">Agency experience</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">5+</div>
+        <div class="stat-label">Tools mastered</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">Ideas per day</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-label">Track record</div>
+  <h2 class="glow-text">Experience</h2>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-date">2024 – 2025</div>
+      <div class="timeline-role">Social Media & Client Manager</div>
+      <div class="timeline-company">ILTC Chatting Agency</div>
+      <p class="timeline-desc">Handled full client communication, social media management, and engagement strategies across multiple accounts. Responsible for tone, timing, and growing client trust through consistent online presence.</p>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">2024 – 2025</div>
+      <div class="timeline-role">Content Creator & Video Editor</div>
+      <div class="timeline-company">Go2 Travelling Agency</div>
+      <p class="timeline-desc">Created visuals for Instagram posts and stories on commission. Developed creative concepts, filmed on location, and edited short-form video content for Instagram Reels and TikTok — full production from idea to upload.</p>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">2022 – Present</div>
+      <div class="timeline-role">Founder & Brand Designer</div>
+      <div class="timeline-company">@tvrdoglavi.mentalitet — Personal Clothing Brand</div>
+      <p class="timeline-desc">Built a brand from scratch. Designed every product, managed the Instagram presence, and handled all visual identity in-house. First real lesson in what it takes to make an audience care.</p>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">2024 – Present</div>
+      <div class="timeline-role">Student — IT</div>
+      <div class="timeline-company">Faculty of Management, Economy & Finance, Belgrade</div>
+      <p class="timeline-desc">Combining formal education in IT and management with hands-on industry experience.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section">
+  <div class="section-label">Tools & abilities</div>
+  <h2 class="glow-text">Skills</h2>
+  <div class="skills-cols">
+    <div>
+      <div class="skill-group-title">Social & Content</div>
+      <div class="skill-item"><span>Instagram Management</span><div class="skill-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div></div>
+      <div class="skill-item"><span>TikTok Strategy</span><div class="skill-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div></div>
+      <div class="skill-item"><span>Video Editing (DaVinci / CapCut)</span><div class="skill-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div></div></div>
+      <div class="skill-item"><span>Photoshop & Illustrator</span><div class="skill-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div></div></div>
+      <div class="skill-item"><span>Client Communication</span><div class="skill-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div></div>
+      <div class="skill-item"><span>AI Tools & Automation</span><div class="skill-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div></div>
+    </div>
+    <div>
+      <div class="skill-group-title">Tech (Secondary)</div>
+      <div class="skill-item"><span>HTML / CSS / JavaScript</span><div class="skill-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div></div></div>
+      <div class="skill-item"><span>WordPress & Webflow</span><div class="skill-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div><div class="dot"></div></div></div>
+      <div class="skill-item"><span>Python / C / C#</span><div class="skill-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div><div class="dot"></div></div></div>
+      <div class="skill-item"><span>English</span><div class="skill-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div></div></div>
+      <div class="skill-item"><span>German</span><div class="skill-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div>
+      <div class="skill-item"><span>B Driving License</span><div class="skill-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label" style="justify-content:center;">Let's talk</div>
+  <h2>Ready to grow<br><em style="font-style:italic;color:var(--gold);">your presence?</em></h2>
+  <p>Available for social media management, content creation,<br>and creative collaboration. Based in Belgrade, open to remote work.</p>
+
+  <div class="contact-links">
+    <a href="mailto:str4j4@gmail.com" class="contact-link">
+      <span class="contact-link-icon">✉️</span>
+      <span class="contact-link-label">Email</span>
+      <span class="contact-link-value">str4j4@gmail.com</span>
+    </a>
+    <a href="tel:+381606925107" class="contact-link">
+      <span class="contact-link-icon">📞</span>
+      <span class="contact-link-label">Phone</span>
+      <span class="contact-link-value">+381 60 692 5107</span>
+    </a>
+    <a href="https://instagram.com/ristanovicstrahinja" target="_blank" class="contact-link">
+      <span class="contact-link-icon">📸</span>
+      <span class="contact-link-label">Instagram</span>
+      <span class="contact-link-value">@ristanovicstrahinja</span>
+    </a>
+  </div>
+
+  <a href="mailto:str4j4@gmail.com" class="btn-primary" style="display:inline-flex;">Start a conversation →</a>
+</section>
+
+<footer>
+  <span>© 2025 Strahinja Ristanović</span>
+  <span>Belgrade, Serbia</span>
+  <span>Social Media Manager & Content Creator</span>
+</footer>
+
+<script>
+  // CURSOR
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .service-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.classList.add('hovered'); ring.classList.add('hovered'); });
+    el.addEventListener('mouseleave', () => { cursor.classList.remove('hovered'); ring.classList.remove('hovered'); });
+  });
+
+  // SCROLL ANIMATIONS
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), entry.target.dataset.delay || 0);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.service-card, .stat-box, .timeline-item, .skill-item').forEach((el, i) => {
+    el.dataset.delay = (i % 4) * 100;
+    observer.observe(el);
+  });
+
+  // COUNTER ANIMATION
+  function animateCounter(el, target, suffix = '') {
+    let start = 0;
+    const duration = 1200;
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const val = Math.floor(progress * target);
+      el.textContent = val + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = target + suffix;
+    };
+    requestAnimationFrame(step);
+  }
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const nums = entry.target.querySelectorAll('.stat-number');
+        nums.forEach(n => {
+          const text = n.textContent;
+          if (text === '∞') return;
+          const num = parseInt(text);
+          const suffix = text.includes('+') ? '+' : '';
+          animateCounter(n, num, suffix);
+        });
+        statsObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const statsGrid = document.querySelector('.stats-grid');
+  if (statsGrid) statsObserver.observe(statsGrid);
+
+  // PARALLAX on hero elements
+  document.addEventListener('mousemove', e => {
+    const x = (e.clientX / window.innerWidth - 0.5) * 20;
+    const y = (e.clientY / window.innerHeight - 0.5) * 20;
+    document.querySelector('.hero-number').style.transform = `translate(${x * 0.5}px, ${y * 0.5}px)`;
+    document.querySelector('.hero-bg').style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+  });
+</script>
+</body>
+</html>
